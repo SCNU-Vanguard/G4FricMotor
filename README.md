@@ -34,7 +34,7 @@ explicit G4FricMotor(LibXR::CAN& can_bus,
 
 - `tx_id` (`uint16_t`, 默认 `0x010U`)：广播转速控制帧标准 CAN ID。 / Broadcast speed command CAN ID.
 - `rx_id_base` (`uint16_t`, 默认 `0x011U`)：1~3 号电调反馈起始 CAN ID（占用连续 3 个 ID）。 / Starting feedback CAN ID for ESCs 0..2.
-- `dir_0` / `dir_1` / `dir_2` (`int8_t`, 默认 `1` / `1` / `-1`)：三路电调相对正转方向符号（规范化为 `+1` 或 `-1`）。 / Spin direction sign (`+1` or `-1`) per friction wheel.
+- `dir_0` / `dir_1` / `dir_2` (`int8_t`, 默认 `1` / `1` / `-1`)：三路电调相对正转方向符号（`>0` 取 `+1`，`<0` 取 `-1`，`0` 禁用该通道；禁用的通道输出恒为 0 且不参与 `IsOnline()` / `IsRunning()` 门控）。 / Spin direction sign per friction wheel (`+1`, `-1`, or `0` to disable that channel and exclude it from `IsOnline()` / `IsRunning()`).
 - `max_rpm` (`int16_t`, 默认 `10000`)：单轮指令转速幅值上限 (RPM)。 / Maximum absolute commanded RPM.
 - `offline_timeout_ms` (`uint32_t`, 默认 `500U`)：反馈离线超时判定阈值 (ms)。 / Offline timeout threshold in milliseconds.
 
